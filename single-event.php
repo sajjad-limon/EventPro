@@ -52,7 +52,6 @@ get_header();
         </div>
     </div>
 
-
     <!-- text section start  -->
     <section class="single-text">
         <div class="container">
