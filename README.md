@@ -9,7 +9,7 @@ https://dev-eventprowp.pantheonsite.io
 
 # Overview
 
-EventProWP is a custom-built WordPress event management theme designed for creating dynamic event-based platforms. Whether you're building an events marketplace, festival directory, or local community event hub — EventProWP provides an elegant and user-friendly experience for both organizers and visitors.
+EventPro is a custom-built WordPress event management theme designed for creating dynamic event-based platforms. Whether you're building an events marketplace, festival directory, or local community event hub — EventPro provides an elegant and user-friendly experience for both organizers and visitors.
 
 The theme includes custom post types, custom taxonomies, advanced event queries, categorized event sections, and an interactive event calendar system to help users easily discover upcoming events.
 
