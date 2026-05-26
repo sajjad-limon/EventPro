@@ -2,7 +2,6 @@
 <?php get_header(); ?>
 
 <!-- content start  -->
-
 <section class="featured">
   <div class="container">
     <h1 class="featured-text"> <?php _e("Category: ", "eventpro") . single_cat_title(); ?> </h1>
