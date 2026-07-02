@@ -39,9 +39,8 @@
                 </div>
               </div>
               <div class="featured-image">
-                <img src="<?php esc_attr(the_post_thumbnail()); ?>" alt="">
-                <h1 class="text-image"><a
-                    href=" <?php esc_url(the_permalink()); ?>"><?php esc_html(the_title()); ?></a></h1>
+                <img src="<?php echo esc_url( get_the_post_thumbnail_url() ); ?>" alt="">
+                <h1 class="text-image"><a href="<?php echo esc_url(the_permalink()); ?>"><?php echo esc_html(the_title()); ?></a></h1>
               </div>
             </div>
           </div>
