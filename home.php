@@ -19,8 +19,14 @@
   <div class="container">
     <div class="row">
       <div class="col-md-12 main-button">
-        <button class="event-button"><a href=" <?php echo home_url('/event-calender/'); ?>">
-            <?php _e('Event Calender', 'eventpro'); ?> </a></button>
+        <button class="event-button">
+          <a href=" <?php
+            $page = get_page_by_title('Event Calender');
+            if($page) {
+              echo esc_url(get_permalink($page));
+            } ?>">
+            <?php _e('Event Calender', 'eventpro'); ?> </a>
+          </button>
       </div>
     </div>
   </div>
