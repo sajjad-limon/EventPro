@@ -11,7 +11,7 @@
         $eventpro_args = new WP_Query(array(
           'post_type' => 'event',
           'posts_per_page' => 3,
-          'order_by' => 'post_date',
+          'orderby' => 'date',
           'order' => 'DESC'
         ));
 
