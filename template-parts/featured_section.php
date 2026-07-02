@@ -10,7 +10,7 @@
           'post_type' => 'event',
           'category_name' => 'featured',
           'posts_per_page' => 6,
-          'order_by' => 'post_date',
+          'orderby' => 'date',
           'order' => 'ASC'
         ));
 
