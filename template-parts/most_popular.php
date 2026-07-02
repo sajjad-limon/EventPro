@@ -2,7 +2,7 @@
 
 <section class="featured">
   <div class="container">
-    <h1 class="featured-text"> <?php _e('Most Popular', 'eventpro'); ?> </h1>
+    <h1 class="featured-text"> <?php esc_html_e('Most Popular', 'eventpro'); ?> </h1>
     <div class="main-featured">
       <div class="row">
 
@@ -11,7 +11,7 @@
         $eventpro_args = new WP_Query(array(
           'post_type' => 'event',
           'meta_key' => 'wp_post_views_count',
-          'order_by' => 'meta_value_num',
+          'orderby' => 'meta_value_num',
           'order' => 'DESC',
           'posts_per_page' => 3,
         ));
