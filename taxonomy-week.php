@@ -4,14 +4,14 @@
 <section class="featured">
   <div class="container">
     <h1 class="featured-text">
-      <?php _e("Events In ", "eventpro") . single_term_title('', true); ?>
+      <?php esc_html_e("Events In ", "eventpro") . single_term_title('', true); ?>
     </h1>
     <div class="main-featured" style="padding: 60px 0;">
       <div class="row">
         <?php
         if (!have_posts()):
           ?>
-          <h3><?php _e("No Events Available.", "eventpro"); ?></h3>
+          <h3><?php esc_html_e("No Events Available.", "eventpro"); ?></h3>
 
         <?php endif;
 
@@ -38,9 +38,8 @@
                 </div>
               </div>
               <div class="featured-image">
-                <img src="<?php esc_attr(the_post_thumbnail()); ?>" alt="">
-                <h1 class="text-image"><a
-                    href=" <?php esc_url(the_permalink()); ?>"><?php esc_html(the_title()); ?></a></h1>
+                <img src="<?php echo esc_url( get_the_post_thumbnail_url() ); ?>" alt="">
+                <h1 class="text-image"><a href="<?php echo esc_url(the_permalink()); ?>"><?php echo esc_html(the_title()); ?></a></h1>
               </div>
             </div>
           </div>
