@@ -360,6 +360,7 @@ a {
 .part-a {
   font-family: sans-serif;
   font-weight: 400;
+  height: 126px;
 }
 .part-a h3 {
   text-align: center;
@@ -371,22 +372,21 @@ a {
   text-align: center;
   font-size: 35px;
   color: var(--red);
-  padding-bottom: 20px;
 }
 .part-b {
   text-align: center;
   background-color: var(--red);
-  padding: 20px 0px;
+  padding: 20px 5px;
   height: 150px;
 }
 .part-b i {
   color: var(--white);
-  padding-top: 20px;
+  padding-top: 12px;
 }
 .part-b p {
   color: var(--white);
   font-size: 16px;
-  font-weight: 400px;
+  font-weight: 400;
   padding-bottom: 20px;
 }
 .featured-image {
