@@ -1,17 +1,16 @@
 <!-- upcoming start  -->
-
 <section class="upcoming">
     <div class="container">
         <div class="main-upcoming">
             <div class="row">
                 <div class="col-md-12 border-1">
-                    <h1 class="upcoming-title"> <?php _e('UPCOMING', 'eventpro'); ?> </h1>
+                    <h1 class="upcoming-title"> <?php esc_html_e('UPCOMING', 'eventpro'); ?> </h1>
                 </div>
 
                 <!--- Today --->
                 <div class="col-xs-12 col-md-4 upcoming-text">
                     <h2>
-                        <?php _e('TODAY', 'eventpro'); ?>
+                        <?php esc_html_e('TODAY', 'eventpro'); ?>
                     </h2>
 
                     <?php       //taxquery (today)
@@ -38,11 +37,11 @@
                             <?php the_title(); ?>
                         </p>
                     </a>
-                    <a href="<?php echo esc_url(site_url('/events/today/')); ?>"><i class="fas fa-arrow-right"></i></a>
+                    <a href="<?php echo esc_url(site_url('?week=today/')); ?>"><i class="fas fa-arrow-right"></i></a>
                     <?php
                     } else {
                         echo "<p> No Events Today! </p>";
-                        echo "<a href=' " . esc_url(site_url('/events/today/')) . " '><i class='fas fa-arrow-right'></i></a>";
+                        echo "<a href=' " . esc_url(site_url('?week=today/')) . " '><i class='fas fa-arrow-right'></i></a>";
                     }
                     ;
                     wp_reset_query();
@@ -53,7 +52,7 @@
                 <!--- This Weekend --->
                 <div class="col-md-4 upcoming-text">
                     <h2>
-                        <?php _e('THIS WEEKEND', 'eventpro'); ?>
+                        <?php esc_html_e('THIS WEEKEND', 'eventpro'); ?>
                     </h2>
 
                     <?php       //taxquery (weekend)
@@ -80,11 +79,11 @@
                             <?php the_title(); ?>
                         </p>
                     </a>
-                    <a href="<?php echo esc_url(site_url('/events/this-weekend/')); ?>"><i class="fas fa-arrow-right"></i></a>
+                    <a href="<?php echo esc_url(site_url('?week=this-weekend/')); ?>"><i class="fas fa-arrow-right"></i></a>
                     <?php
                     } else {
                         echo "<p> No Events This Weekend! </p>";
-                        echo "<a href=' " . esc_url(site_url('/events/this-weekend/')) . " '><i class='fas fa-arrow-right'></i></a>";
+                        echo "<a href=' " . esc_url(site_url('?week=this-weekend/')) . " '><i class='fas fa-arrow-right'></i></a>";
                     }
                     ;
                     wp_reset_query();
@@ -95,7 +94,7 @@
                 <!--- Next Week --->
                 <div class="col-md-4 upcoming-text">
                     <h2>
-                        <?php _e('IN THE NEXT 7 DAYS', 'eventpro'); ?>
+                        <?php esc_html_e('IN THE NEXT 7 DAYS', 'eventpro'); ?>
                     </h2>
 
                     <?php       //taxquery (this-week)
@@ -122,11 +121,11 @@
                             <?php esc_html__( the_title()); ?>
                         </p>
                     </a>
-                    <a href="<?php echo esc_url(site_url('/events/this-week/')); ?>"><i class="fas fa-arrow-right"></i></a>
+                    <a href="<?php echo esc_url(site_url('?week=this-week/')); ?>"><i class="fas fa-arrow-right"></i></a>
                     <?php
                     } else {
                         echo "<p> No Events This Week! </p>";
-                        echo "<a href=' " . esc_url(site_url('/events/this-week/')) . " '><i class='fas fa-arrow-right'></i></a>";
+                        echo "<a href=' " . esc_url(site_url('?week=this-week/')) . " '><i class='fas fa-arrow-right'></i></a>";
                     }
                     ;
                     wp_reset_query();
