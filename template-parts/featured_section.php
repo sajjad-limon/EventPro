@@ -1,7 +1,7 @@
 <!-- featured start -->
 <section class="featured">
   <div class="container">
-    <h1 class="featured-text"> <?php _e('Featured', 'eventpro'); ?> </h1>
+    <h1 class="featured-text"> <?php esc_html_e('Featured', 'eventpro'); ?> </h1>
     <div class="main-featured">
       <div class="row">
         <?php
@@ -10,8 +10,7 @@
           'post_type' => 'event',
           'category_name' => 'featured',
           'posts_per_page' => 6,
-          'orderby' => 'date',
-          'order' => 'ASC'
+          'orderby' => 'date'
         ));
 
         while ($eventpro_args->have_posts()) {
@@ -23,10 +22,10 @@
               <div class="featured-date">
                 <div class="part-a">
                   <h3>
-                    <?php echo get_post_meta(get_the_ID(), 'evm_date', true); ?>
+                    <?php echo esc_html(get_post_meta(get_the_ID(), 'evm_date', true)); ?>
                   </h3>
                   <h2>
-                    <?php echo get_post_meta(get_the_ID(), 'evm_started', true); ?>
+                    <?php echo esc_html(get_post_meta(get_the_ID(), 'evm_started', true)); ?>
                   </h2>
                 </div>
                 <div class="part-b">
