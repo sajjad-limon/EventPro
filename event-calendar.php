@@ -11,8 +11,8 @@ get_header();
 $eventpro_day_items = apply_filters('eventpro_day_items', get_terms(array(
   'taxonomy' => 'week',
   'hide_empty' => false,
-  'order_by' => 'name',
-  'order' => 'DESC',
+  'orderby'   => 'name',
+  'order'     => 'DESC'
 )));
 $eventpro_category_items = apply_filters('eventpro_cat_items', get_categories());
 $eventpro_month_items = apply_filters('eventpro_month_items', get_terms(array(
@@ -65,6 +65,13 @@ $eventpro_month_items = apply_filters('eventpro_month_items', get_terms(array(
 
           <?php
           if (is_array($eventpro_month_items)) {
+            
+            usort($eventpro_month_items, function($inputA, $inputB){
+                $monthA = date('n', strtotime($inputA->name));
+                $monthB = date('n', strtotime($inputB->name));
+
+                return $monthA <=> $monthB;
+            });
 
             foreach ($eventpro_month_items as $mti) {
               printf('<span class="filter month" data-filter="%s" data-type="month" data-value="%s"> <a href="%s" > %s </a> </span>', $mti->slug, $mti->slug, get_term_link($mti->term_id), $mti->name);
@@ -83,22 +90,23 @@ $eventpro_month_items = apply_filters('eventpro_month_items', get_terms(array(
 
 
 <!--- all events start - -->
-<section class="featured">
+<section class="featured section-event">
   <div class="container">
-    <div class="main-featured">
-      <div class="row events_area">
+    <div class="main-featured event-main">
+      <div class="row">
 
         <?php
         $eventpro_args = new WP_Query(array(
           'post_type' => 'event',
           'posts_per_page' => -1,
+          'order'   => 'DESC'
         ));
 
         while ($eventpro_args->have_posts()) {
           $eventpro_args->the_post();
           ?>
 
-          <div class="col-md-4">
+          <div class="col-xs-12 col-md-6 col-lg-4">
             <div class="featured-mother">
               <div class="featured-date">
                 <div class="part-a">
@@ -111,16 +119,12 @@ $eventpro_month_items = apply_filters('eventpro_month_items', get_terms(array(
                 </div>
                 <div class="part-b">
                   <i class="fas fa-map-marker-alt"></i>
-                  <p>
-                    <?php echo esc_html(get_post_meta(get_the_ID(), 'evm_venue', true)); ?>
-                  </p>
+                  <p> <?php echo get_post_meta(get_the_ID(), 'evm_venue', true); ?></p>
                 </div>
               </div>
               <div class="featured-image">
-                <img src="<?php esc_attr(the_post_thumbnail()); ?>" alt="">
-                <h1 class="text-image"><a href="<?php esc_url(the_permalink()); ?>">
-                    <?php esc_html(the_title()); ?> </a>
-                </h1>
+                <img src="<?php echo esc_url( get_the_post_thumbnail_url() ); ?>" alt="">
+                <h1 class="text-image"><a href="<?php echo esc_url(the_permalink()); ?>"><?php echo esc_html(the_title()); ?></a></h1>
               </div>
             </div>
           </div>
@@ -130,17 +134,16 @@ $eventpro_month_items = apply_filters('eventpro_month_items', get_terms(array(
         wp_reset_query();
         ?>
 
-        <div class="desc">
-          <p>
-            <?php esc_html(the_content()); ?>
+        <div class="after-event-area">
+          <p class="page-desc">
+            <?php echo esc_html(the_content()); ?>
           </p>
         </div>
 
       </div>
     </div>
   </div>
-</section> <!-- events end  -->
-
+</section> <!-- section-event end  -->
 
 <!-- footer -->
 <?php get_footer(); ?>
