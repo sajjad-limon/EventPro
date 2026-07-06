@@ -2,7 +2,7 @@
 
 <section class="featured">
   <div class="container">
-    <h1 class="featured-text"> <?php _e('Just Announced', 'eventpro'); ?> </h1>
+    <h1 class="featured-text"> <?php esc_html_e('Just Announced', 'eventpro'); ?> </h1>
     <div class="main-featured">
       <div class="row">
 
