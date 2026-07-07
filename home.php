@@ -15,21 +15,19 @@
 
 <?php get_template_part('template-parts/most_popular'); ?>
 
-<section>
+<section class="page-link-section">
   <div class="container">
     <div class="row">
       <div class="col-md-12 main-button">
-        <button class="event-button">
-          <a href=" <?php
-            $page = get_page_by_title('Event Calender');
-            if($page) {
-              echo esc_url(get_permalink($page));
-            } ?>">
-            <?php _e('Event Calender', 'eventpro'); ?> </a>
-          </button>
+        <?php
+          $get_page  = get_page_by_title('Event Calender');
+          $page_link = $get_page ? get_permalink($get_page) : home_url();
+
+          printf('<a class="event-button" href="%s"> %s </a>', esc_url($page_link), esc_html('Event Calender'));
+        ?>
       </div>
     </div>
   </div>
-</section> <!-- button section end  -->
+</section> <!-- page link section end  -->
 
 <?php get_footer(); ?>
