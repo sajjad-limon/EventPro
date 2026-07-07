@@ -267,69 +267,54 @@ a {
  * ==================================================================== */
 .banner {
   background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-    url(../images/banner.jpeg);
-  background-repeat: no-repeat;
-  background-size: cover;
-  height: 700px;
-  width: 100%;
+    url(../images/banner.jpeg) center/cover no-repeat;
+  min-height: 730px;
+  display: flex;
+  align-items: center;
 }
-.banner-content {
-  padding-top: 350px;
-}
-.banner-content h1 {
-  font-size: 40px;
+.banner-content h1.banner-title {
   color: var(--white);
-  font-weight: 700;
-  margin-bottom: 20px;
   font-family: var(--oswald_font);
   font-weight: 500;
   font-size: 50px;
+  overflow-wrap: break-word;
 }
 .banner-content p {
   color: var(--white);
   font-size: 16px;
-  letter-spacing: 2px;
   font-family: var(--roboto_font);
+  letter-spacing: .5px;
+  line-height: 1.6;
+  padding: 12px 0;
 }
-.btn {
+.banner-btn {
   background-color: var(--red);
   color: var(--white);
   font-family: var(--roboto_font);
   padding: 10px 30px;
   font-size: 16px;
   font-weight: 500;
+  letter-spacing: .5px;
   text-transform: uppercase;
   border: 2px solid var(--red);
+  border-radius: 5px;
   transition: 0.5s ease-in-out;
 }
-.btn:hover {
-  border: 2px solid var(--white);
+.banner-btn:hover {
+  border: 2px solid rgb(35, 34, 34);
   background-color: rgb(35, 34, 34);
   color: var(--white);
 }
-@media screen and (max-width: 556px) {
+@media(max-width: 576px){
   .banner {
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-    url(../images/banner.jpeg);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    width: 600px;
-    height: 700px;
+    min-height: 700px;
   }
-}
-@media screen and (max-width: 396px) {
-  footer {
-    width: 100%;
+  .banner-content h1.banner-title {
+    font-size: 30px;
   }
-  .banner {
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-    url(../images/banner.jpeg);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    width: 396px;
-    height: 700px;
+  .banner-content p {
+    font-size: 15px;
+    letter-spacing: 0;
   }
 }
 
@@ -473,19 +458,20 @@ a {
   margin-bottom: 30px;
   font-family: sans-serif;
 }
-.event-button a {
+a.event-button {
   padding: 10px 30px;
   text-decoration: none;
   text-transform: uppercase;
   background-color: var(--red);
-  font-size: 18px;
+  font-size: 16px;
   font-family: sans-serif;
   font-weight: 400;
+  letter-spacing: .5px;
   color: var(--white);
   transition: 0.5s ease-in-out;
-  border-radius: 3px;
+  border-radius: 4px;
 }
-.event-button a:hover {
+a.event-button:hover {
   background-color: rgb(35, 34, 34);
   color: var(--white);
 }
@@ -496,6 +482,11 @@ a {
 footer {
   padding: 50px 0;
   background-color: black;
+}
+@media screen and (max-width: 396px) {
+  footer {
+    width: 100%;
+  }
 }
 .help-link {
   margin-bottom: 20px;
@@ -809,5 +800,4 @@ span.filter.active {
   border: 1px solid #ddd; 
   border-radius: 20px;
 }
-
 /* event calender  page end  */
