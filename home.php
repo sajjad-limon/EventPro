@@ -20,10 +20,10 @@
     <div class="row">
       <div class="col-md-12 main-button">
         <?php
-          $get_page  = get_page_by_title('Event Calender');
-          $page_link = $get_page ? get_permalink($get_page) : home_url();
+          $get_page  = get_page_by_path('event-calendar');
+          $page_link = $get_page ? get_permalink($get_page) : home_url('/');
 
-          printf('<a class="event-button" href="%s"> %s </a>', esc_url($page_link), esc_html('Event Calender'));
+          printf('<a class="event-button" href="%s"> %s </a>', esc_url($page_link), esc_html__('Event Calendar', 'eventpro'));
         ?>
       </div>
     </div>
