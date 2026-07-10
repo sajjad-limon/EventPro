@@ -1,12 +1,8 @@
 <!DOCTYPE html>
-<html <?php bloginfo('language_attributes'); ?>>
+<html <?php language_attributes(); ?>>
 <head>
-	<meta charset="<?php bloginfo('charset'); ?>">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-		<?php is_front_page() || is_home() ? bloginfo("name") : wp_title(); ?>	
-	</title>
-
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php wp_head(); ?>
 </head>
 
@@ -19,17 +15,23 @@
 			<div class="header-main">
 				<div class="logo">
 					<?php
-					if (has_custom_logo()) {
-						the_custom_logo();
-					} else {
-						echo "<a href=". home_url('/') ."> <img src=". esc_url(get_template_directory_uri() . "/assets/images/eventproweb2logo1.png"). "></a> ";
-					}
-					;
-					?>
+						if ( has_custom_logo() ): ?>
+							<?php the_custom_logo(); ?>
+
+						<?php else: ?>
+
+						<a href="<?php echo esc_url( home_url('/') ); ?>">
+
+							<img 
+								src="<?php echo esc_url( get_template_directory_uri() . "/assets/images/eventproweb2logo1.png" ); ?>" 
+								alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+
+						</a>
+
+					<?php endif; ?>
 				</div>
 
-				<?php get_template_part('template-parts/navigation'); ?>
+				<?php get_template_part( 'template-parts/navigation' ); ?>
 			</div>
 		</div>
-	</header>
-	<!-- header end  -->
+	</header><!-- header end  -->
