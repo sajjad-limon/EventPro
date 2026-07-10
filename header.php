@@ -19,7 +19,7 @@
 					if (has_custom_logo()) {
 						the_custom_logo();
 					} else {
-						echo "<a href=' " . home_url('/') . " '>" . "<img src=". esc_url(get_template_directory_uri() . "/assets/images/eventproweb2logo1.png"). "></a> ";
+						echo "<a href=". home_url('/') ."> <img src=". esc_url(get_template_directory_uri() . "/assets/images/eventproweb2logo1.png"). "></a> ";
 					}
 					;
 					?>
