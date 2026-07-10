@@ -32,7 +32,7 @@
                     if ($eventpro_today_events->have_posts()) {
                         $eventpro_today_events->the_post();
                         ?>
-                    <a href="<?php esc_url(the_permalink()); ?>">
+                    <a href="<?php echo esc_url(get_the_permalink()); ?>">
                         <p>
                             <?php the_title(); ?>
                         </p>
@@ -74,7 +74,7 @@
                     if ($eventpro_today_events->have_posts()) {
                         $eventpro_today_events->the_post();
                         ?>
-                    <a href="<?php esc_url(the_permalink()); ?>">
+                    <a href="<?php echo esc_url(get_the_permalink()); ?>">
                         <p>
                             <?php the_title(); ?>
                         </p>
@@ -116,7 +116,7 @@
                     if ($eventpro_today_events->have_posts()) {
                         $eventpro_today_events->the_post();
                         ?>
-                    <a href="<?php esc_url(the_permalink() ); ?>">
+                    <a href="<?php echo esc_url(get_the_permalink() ); ?>">
                         <p>
                             <?php esc_html__( the_title()); ?>
                         </p>
