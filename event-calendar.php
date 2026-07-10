@@ -123,8 +123,9 @@ $eventpro_month_items = apply_filters('eventpro_month_items', get_terms(array(
                 </div>
               </div>
               <div class="featured-image">
-                <img src="<?php echo esc_url( get_the_post_thumbnail_url() ); ?>" alt="">
-                <h1 class="text-image"><a href="<?php echo esc_url(the_permalink()); ?>"><?php echo esc_html(the_title()); ?></a></h1>
+                <img src="<?php echo esc_url( get_the_post_thumbnail_url() ); ?>" alt="<?php echo esc_attr(get_the_title()); ?>
+                ">
+                <h1 class="text-image"><a href="<?php echo esc_url(get_the_permalink()); ?>"><?php echo esc_html(get_the_title()); ?></a></h1>
               </div>
             </div>
           </div>
@@ -136,7 +137,7 @@ $eventpro_month_items = apply_filters('eventpro_month_items', get_terms(array(
 
         <div class="after-event-area">
           <p class="page-desc">
-            <?php echo esc_html(the_content()); ?>
+            <?php echo esc_html(get_the_content()); ?>
           </p>
         </div>
 
