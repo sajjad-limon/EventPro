@@ -19,7 +19,7 @@
     ?>
     <?php
     if (is_active_sidebar('header-section')) {
-        dynamic_sidebar('header-seection');
+        dynamic_sidebar('header-section');
     } ?>
 
 </nav>
