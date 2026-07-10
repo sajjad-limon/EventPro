@@ -2,6 +2,7 @@
 require_once get_theme_file_path('/inc/tgm.php');
 require_once get_theme_file_path('/inc/acf-metaboxes.php');
 
+// content-width and version define
 if (!isset($content_width)) {
     $content_width = 960;
 }
@@ -23,8 +24,8 @@ function eventpro_theme_setup()
     add_theme_support('html5', array('search-form', 'comment-list'));
     add_editor_style('/assets/css/editor-style.css');
 
-    register_nav_menu('topmenu', __('Top Menu', 'eventpro'));
     register_nav_menus(array(
+        'primary-menu' => __('Primary Menu', 'eventpro'),
         'footer-left' => __('Footer Left Menu', 'eventpro'),
         'footer-middle' => __('Footer Middle Menu', 'eventpro'),
         'footer-right' => __('Footer Right Menu', 'eventpro'),
@@ -103,12 +104,11 @@ function eventpro_set_post_views($post_id)
     if ($count == '') {
         $count = 0;
         delete_post_meta($post_id, $count_key);
-        add_post_meta($post_id, $count_key, '0');
+        add_post_meta($post_id, $count_key, 0);
     } else {
         $count++;
         update_post_meta($post_id, $count_key, $count);
     }
-
 }
 
 function eventpro_track_post_views($post_id)
@@ -127,7 +127,3 @@ function eventpro_track_post_views($post_id)
 }
 
 add_action('wp_head', 'eventpro_track_post_views');
-
-remove_action('wp_head', 'adjacent_posts_rel_link_wp_head', 10, 0);
-
-/* search form */
