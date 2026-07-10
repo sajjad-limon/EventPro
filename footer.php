@@ -13,35 +13,34 @@
                   'menu_id'           => 'footer-left',
                   ) );
               ?>
-
             </div>
 
             <div class="col-md-4 download-images">
             <h2><?php _e('DOWNLOAD OUR APP!', 'eventpro'); ?></h2>
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/App-Store.png" alt="">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/play-store.png" alt="">
+              <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/App-Store.png'); ?>" alt="download-app-store">
+              <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/play-store.png'); ?>" alt="dowload-google-play">
             </div>
 
             <div class="col-md-4">
               <form action="">
                 <div class="form-mother">
-                  <h2>SUBSCRIBE</h2>
+                  <h2><?php esc_html_e('SUBSCRIBE', 'eventpro'); ?></h2>
                   <div class="email-add">
-                    <label for="email">Email Address</label>
+                    <label for="email"><?php esc_html_e('Email Address', 'eventpro'); ?></label>
                     <br>
                     <input type="email" value name="email" class="email" id="email">
                   </div>
                   <div class="first-name">
-                    <label for="name">First Name</label>
+                    <label for="name"><?php esc_html_e('First Name', 'eventpro'); ?></label>
                     <br>
                     <input type="text" value name="f-name" class="f-name" id="name">
                   </div>
                   <div class="last-name">
-                    <label for="name">Last Name</label>
+                    <label for="name"><?php esc_html_e('Last Name', 'eventpro'); ?></label>
                     <br>
                     <input type="text" value name="name" class="name" id="name">
                   </div>
-                  <button type="submit" class="submit-button">SUBSCRIBE</button>
+                  <button type="submit" class="submit-button"><?php esc_html_e('SUBSCRIBE', 'eventpro'); ?></button>
                 </div>
               </form>
             </div>
