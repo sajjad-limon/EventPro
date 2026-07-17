@@ -28,6 +28,7 @@
                             ),
                         ),
                     );
+
                     $eventpro_today_events = new WP_Query($events_args);
 
                     if ($eventpro_today_events->have_posts() ) :
@@ -48,7 +49,10 @@
                         </ul>
 
                         <span class="list-events-arrow">
-                            <a href="<?php echo esc_url(site_url('?week=today/')); ?>">
+                            <a href="<?php
+                                $get_terms = get_term_by('slug', 'today', 'week');
+                                $term_link = get_term_link($get_terms);
+                                    echo esc_url($term_link); ?>">
                                 <i class="fas fa-arrow-right" aria-hidden="true"></i>
                             </a>
                         </span>
@@ -110,7 +114,10 @@
                         </ul>
 
                         <span class="list-events-arrow">
-                            <a href="<?php echo esc_url(site_url('?week=this-weekend/')); ?>">
+                            <a href="<?php
+                                $get_terms = get_term_by('slug', 'this-weekend', 'week');
+                                $term_link = get_term_link($get_terms);
+                                    echo esc_url($term_link); ?>">
                                 <i class="fas fa-arrow-right" aria-hidden="true"></i>
                             </a>
                         </span>
@@ -169,7 +176,10 @@
                         </ul>
 
                         <span class="list-events-arrow">
-                            <a href="<?php echo esc_url(site_url('?week=this-week/')); ?>">
+                            <a href="<?php
+                                $get_terms = get_term_by('slug', 'this-week', 'week');
+                                $term_link = get_term_link($get_terms);
+                                    echo esc_url($term_link); ?>">
                                 <i class="fas fa-arrow-right" aria-hidden="true"></i>
                             </a>
                         </span>
