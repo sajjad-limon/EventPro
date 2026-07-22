@@ -2,7 +2,7 @@
 
 A powerful and beautifully designed WordPress theme for managing, showcasing, and discovering events with a modern user experience.
 
-**Live Demo:**  
+**Live Demo:**
 https://dev-eventprowp.pantheonsite.io
 
 ---
@@ -16,6 +16,20 @@ The theme includes custom post types, custom taxonomies, advanced event queries,
 ---
 
 # Features
+
+- Custom Post Types
+- Custom Taxonomies
+- Companion Plugins
+- Advanced Custom Fields
+- Responsive Design
+- Bootstrap 5
+- PHPCS Code Style Improvements
+- TGM Plugin Activation
+
+## Requirements
+
+- WordPress 6.x
+- PHP 8.x
 
 ## Custom Events Post Type
 
@@ -122,7 +136,15 @@ EventProWP follows modern WordPress development concepts including:
 - Dynamic Archive Pages
 - Reusable Theme Components
 
+---
+
+## Documentation
+
+Additional development documentation is available in the `/docs` directory.
+
+---
+
 # Future Integrarions will be
-  
+
 - Wocommerce Support
 - Payment Gateway Implementation

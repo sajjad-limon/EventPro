@@ -1,0 +1,10 @@
+<?xml version ="1.0"?>
+<ruleset name="EventPro">
+
+    <rule ref="WordPress" />
+
+    <exclude-pattern>*/assets/css/bootstrap.min.css</exclude-pattern>
+    <exclude-pattern>*/assets/fontawesome</exclude-pattern>
+    <exclude-pattern>*/assets/bootstrap.js</exclude-pattern>
+
+</ruleset>

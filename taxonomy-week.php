@@ -1,58 +1,67 @@
+<?php
+/**
+ * The template for Week Taxonomy for EventPro theme
+ *
+ * This is the template file thats contains custom taxonomy "Week" page structure, it's content view and styles
+ *
+ * @package EventPro
+ */
+
+?>
+
 <?php get_header(); ?>
 
-<!-- content start  -->
+<!-- Main Content Section -->
 <section class="featured">
-  <div class="container">
-    <h1 class="featured-text">
-      <?php esc_html_e("Events In ", "eventpro") . single_term_title('', true); ?>
-    </h1>
-    <div class="main-featured" style="padding: 60px 0;">
-      <div class="row">
-        <?php
-        if (!have_posts()):
-          ?>
-          <h3><?php esc_html_e("No Events Available.", "eventpro"); ?></h3>
+	<div class="container">
+	<h1 class="featured-text">
+		<?php esc_html_e( 'Events In ', 'eventpro' ) . single_term_title( '', true ); ?>
+		</h1>
+		<div class="main-featured">
+			<div class="row">
+				<?php
+				if ( ! have_posts() ) :
+					?>
+					<h3><?php esc_html_e( 'No Events Available.', 'eventpro' ); ?></h3>
 
-        <?php endif;
+					<?php
+				endif;
 
-        while (have_posts()):
-          the_post();
-          ?>
+				while ( have_posts() ) :
+					the_post();
+					?>
 
-          <div class="col-md-6 col-lg-4">
-            <div class="featured-mother">
-              <div class="featured-date">
-                <div class="part-a">
-                  <h3>
-                    <?php echo esc_html(get_post_meta(get_the_ID(), 'evm_date', true)); ?>
-                  </h3>
-                  <h2>
-                    <?php echo esc_html(get_post_meta(get_the_ID(), 'evm_started', true)); ?>
-                  </h2>
-                </div>
-                <div class="part-b">
-                  <i class="fas fa-map-marker-alt"></i>
-                  <p>
-                    <?php echo esc_html(get_post_meta(get_the_ID(), 'evm_venue', true)); ?>
-                  </p>
-                </div>
-              </div>
-              <div class="featured-image">
-                <img src="<?php echo esc_url( get_the_post_thumbnail_url() ); ?>" alt="<?php echo esc_attr(get_the_title()); ?>
-                ">
-                <h1 class="text-image"><a href="<?php echo esc_url(get_the_permalink()); ?>"><?php echo esc_html(get_the_title()); ?></a></h1>
-              </div>
-            </div>
-          </div>
+					<div class="col-md-6 col-lg-4">
+						<div class="featured-mother">
+							<div class="featured-date">
+								<div class="part-a">
+									<h3>
+										<?php echo esc_html( get_post_meta( get_the_ID(), 'evm_date', true ) ); ?>
+									</h3>
+									<h2>
+										<?php echo esc_html( get_post_meta( get_the_ID(), 'evm_started', true ) ); ?>
+									</h2>
+								</div>
+								<div class="part-b">
+									<i class="fas fa-map-marker-alt"></i>
+									<p>
+										<?php echo esc_html( get_post_meta( get_the_ID(), 'evm_venue', true ) ); ?>
+									</p>
+								</div>
+							</div>
+							<div class="featured-image">
+								<img src="<?php echo esc_url( get_the_post_thumbnail_url() ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>">
+								<h1 class="text-image"><a href="<?php echo esc_url( get_the_permalink() ); ?>"><?php echo esc_html( get_the_title() ); ?></a>
+								</h1>
+							</div>
+						</div>
+					</div>
 
-        <?php endwhile; ?>
+				<?php endwhile; ?>
 
+			</div>
+		</div>
+	</div>
+</section>
 
-      </div>
-    </div>
-  </div>
-</section> <!-- content end  -->
-
-
-<!-- footer -->
 <?php get_footer(); ?>

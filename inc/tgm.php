@@ -31,7 +31,7 @@
  * Plugin:
  * require_once dirname( __FILE__ ) . '/path/to/class-tgm-plugin-activation.php';
  */
-require_once get_theme_file_path( '/lib/class-tgm-plugin-activation.php');
+require_once get_theme_file_path( '/lib/class-tgm-plugin-activation.php' );
 
 add_action( 'tgmpa_register', 'eventpro_register_required_plugins' );
 
@@ -80,6 +80,27 @@ function eventpro_register_required_plugins() {
 			'force_deactivation' => false, // If true, plugin is deactivated upon theme switch, useful for theme-specific plugins.
 			'external_url'       => '', // If set, overrides default API URL and points to an external URL.
 			'is_callable'        => '', // If set, this callable will be be checked for availability to determine if a plugin is active.
+		),
+
+		array(
+			'name'               => 'EventPro Event Manager',
+			'slug'               => 'eventpro-event-manager',
+			'required'           => true,
+			'source'   			 => get_template_directory() . '/plugins/eventpro-event-manager.zip',
+		),
+
+		array(
+			'name'               => 'EventPro Companion',
+			'slug'               => 'eventpro-companion',
+			'required'           => true,
+			'source'   			 => get_template_directory() . '/plugins/eventpro-companion.zip',
+		),
+
+		array(
+			'name'               => 'EventPro Featured Events',
+			'slug'               => 'eventpro-featured-events',
+			'required'           => false,
+			'source'   			 => get_template_directory() . '/plugins/eventpro-featured-events.zip',
 		),
 
 	);
